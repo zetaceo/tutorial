@@ -1,0 +1,35 @@
+[gd_scene format=4 uid="uid://dc2qh7qqnq6pl"]
+
+[ext_resource type="PackedScene" uid="uid://q18cexxip2j8" path="res://escenas/bordes/bordes.tscn" id="1_o3y8u"]
+[ext_resource type="PackedScene" uid="uid://bdojqunsrvdi2" path="res://escenas/personaje/personaje.tscn" id="2_3shkt"]
+[ext_resource type="PackedScene" uid="uid://dmacu6kbko37e" path="res://escenas/contenedor_monedas/contenedor_monedas.tscn" id="3_r1e6l"]
+[ext_resource type="PackedScene" uid="uid://nk8qxh5ukg7p" path="res://escenas/moneda/moneda.tscn" id="4_3shkt"]
+[ext_resource type="TileSet" uid="uid://dnahkmnbclurl" path="res://tile_sets/mazmorra.tres" id="4_q1x2y"]
+
+[node name="Nivel2" type="Node2D" unique_id=939337929]
+
+[node name="Bordes" parent="." unique_id=1054988570 instance=ExtResource("1_o3y8u")]
+
+[node name="Personaje" parent="." unique_id=1758391671 instance=ExtResource("2_3shkt")]
+position = Vector2(186, 97)
+
+[node name="ContenedorMonedas" parent="." unique_id=7515676 instance=ExtResource("3_r1e6l")]
+
+[node name="Moneda" parent="ContenedorMonedas" unique_id=407081162 instance=ExtResource("4_3shkt")]
+position = Vector2(143, 64)
+
+[node name="Moneda2" parent="ContenedorMonedas" unique_id=1151352794 instance=ExtResource("4_3shkt")]
+position = Vector2(79, 30)
+
+[node name="Moneda3" parent="ContenedorMonedas" unique_id=757513485 instance=ExtResource("4_3shkt")]
+position = Vector2(16, 1)
+
+[node name="Moneda4" parent="ContenedorMonedas" unique_id=784717464 instance=ExtResource("4_3shkt")]
+position = Vector2(-179, 95)
+
+[node name="Moneda5" parent="ContenedorMonedas" unique_id=243045041 instance=ExtResource("4_3shkt")]
+position = Vector2(36, -77)
+
+[node name="Nivel" type="TileMapLayer" parent="." unique_id=11233444]
+tile_map_data = PackedByteArray("AAAJAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAFAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAABAAIAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAD9/wAAAAAAAAAAAAD8/wAAAAAAAAAAAAD7/wAAAAAAAAAAAAD6/wAAAAAAAAAAAAD5/wAAAAAAAAAAAAD4/wAAAAAAAAAAAAD3/wAAAAADAAEAAAD2/wAAAAADAAEAAAD0/wAAAAAAAAAAAADz/wAAAAAAAAAAAADz//3/AAACAAAAAAD0//3/AAACAAAAAAD2//v/AAAAAAAAAAD3//v/AAAAAAAAAAD4//v/AAAAAAAAAAD5//v/AAAAAAAAAAD6//v/AAAAAAAAAAD7//v/AAAAAAAAAAD8//v/AAAAAAAAAAD9//v/AAAAAAAAAAD+//v/AAAAAAAAAAABAPz/AAACAAAAAAACAPz/AAACAAAAAAADAPz/AAACAAAAAAAHAPz/AAACAAAAAAAIAPz/AAACAAAAAAAJAPz/AAACAAAAAAD1/wAAAAAAAAAAAAD3/wYAAAABAAEAAAD3/wUAAAABAAEAAAD4/wYAAAAAAAEAAAD4/wUAAAAAAAEAAAA=")
+tile_set = ExtResource("4_q1x2y")

@@ -2,7 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://q18cexxip2j8" path="res://escenas/bordes/bordes.tscn" id="1_7dyb3"]
 [ext_resource type="TileSet" uid="uid://dnahkmnbclurl" path="res://tile_sets/mazmorra.tres" id="1_ahhdk"]
+[ext_resource type="PackedScene" uid="uid://snssc17lc3o3" path="res://escenas/trampa/trampa.tscn" id="3_bfali"]
 [ext_resource type="PackedScene" uid="uid://bdojqunsrvdi2" path="res://escenas/personaje/personaje.tscn" id="3_wpukg"]
+[ext_resource type="PackedScene" uid="uid://nk8qxh5ukg7p" path="res://escenas/moneda/moneda.tscn" id="4_dn0x7"]
+[ext_resource type="PackedScene" uid="uid://dmacu6kbko37e" path="res://escenas/contenedor_monedas/contenedor_monedas.tscn" id="4_tifen"]
 
 [node name="Nivel1" type="Node2D" unique_id=1907648123]
 
@@ -15,6 +18,17 @@ tile_map_data = PackedByteArray("AADz//z/AAAAAAAAAAD0//z/AAAAAAAAAAD1//z/AAAAAAA
 tile_set = ExtResource("1_ahhdk")
 
 [node name="Bordes" parent="." unique_id=1054988570 instance=ExtResource("1_7dyb3")]
+
+[node name="Trampa" parent="." unique_id=317930420 instance=ExtResource("3_bfali")]
+position = Vector2(104, -24)
+
+[node name="ContenedorMonedas" parent="." unique_id=7515676 instance=ExtResource("4_tifen")]
+
+[node name="Moneda" parent="ContenedorMonedas" unique_id=407081162 instance=ExtResource("4_dn0x7")]
+position = Vector2(-19, -88)
+
+[node name="Moneda2" parent="ContenedorMonedas" unique_id=141424650 instance=ExtResource("4_dn0x7")]
+position = Vector2(-99, -89)
 
 [node name="Personaje" parent="." unique_id=1758391671 instance=ExtResource("3_wpukg")]
 position = Vector2(17, -43)
