@@ -4,11 +4,38 @@
 [ext_resource type="PackedScene" uid="uid://bm7ynf8ht1xr8" path="res://escenas/nivel_1/nivel_1.tscn" id="2_snxy5"]
 [ext_resource type="PackedScene" uid="uid://dc2qh7qqnq6pl" path="res://escenas/nivel_2/nivel_2.tscn" id="3_yoxmf"]
 [ext_resource type="PackedScene" uid="uid://dpi6214n0auyo" path="res://escenas/escena_final/escena_final.tscn" id="4_sbgap"]
+[ext_resource type="AudioStream" uid="uid://csyoql15iygaw" path="res://assets/musica/musica.wav" id="5_rrast"]
+[ext_resource type="PackedScene" uid="uid://dc6cpdwni6fxq" path="res://escenas/controlador_partida/controlador_partida.tscn" id="6_px6n3"]
+[ext_resource type="PackedScene" uid="uid://do05mkwxxx06b" path="res://escenas/contador_muertes/contador_muertes.tscn" id="6_y7kll"]
+[ext_resource type="Script" uid="uid://b1sdhesyweg0h" path="res://escenas/escena_principal/controlador_pausa.gd" id="8_e307b"]
 
-[node name="EscenaPrincipal" type="Node2D" unique_id=361768544]
+[node name="EscenaPrincipal" type="Node2D" unique_id=361768544 node_paths=PackedStringArray("controlador_partida")]
 script = ExtResource("1_pdctq")
 niveles = Array[PackedScene]([ExtResource("2_snxy5"), ExtResource("3_yoxmf"), ExtResource("4_sbgap")])
+controlador_partida = NodePath("ControladorPartida")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1518860312]
 position = Vector2(0, -5)
 zoom = Vector2(2.465, 2.465)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=121268471]
+stream = ExtResource("5_rrast")
+bus = &"Musica"
+
+[node name="ControladorPartida" parent="." unique_id=1843746061 instance=ExtResource("6_px6n3")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1460722471]
+
+[node name="ContadorMuertes" parent="CanvasLayer" unique_id=583720630 instance=ExtResource("6_y7kll")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_top = 16.8
+offset_right = 0.0
+offset_bottom = 16.8
+grow_vertical = 1
+
+[node name="ControladorPausa" type="Node" parent="." unique_id=1117786187]
+process_mode = 3
+script = ExtResource("8_e307b")
